@@ -1,0 +1,8 @@
+{
+  "aliases": {
+    "jitnn": {
+      "script-ref": "JitnnCli.java",
+      "description": "jitNN: deep learning in plain Java on any GPU, powered by TornadoVM"
+    }
+  }
+}
