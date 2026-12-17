@@ -1,6 +1,6 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 22+
-//DEPS ai.beestream:jitnn-bom:0.1.0@pom
+//DEPS ai.beestream:jitnn-bom:${jitnn.version:0.1.0}@pom
 //DEPS ai.beestream:jitnn-core
 //DEPS ai.beestream:jitnn-nn
 //DEPS ai.beestream:jitnn-onnx
@@ -16,29 +16,29 @@
 //DEPS io.github.beehive-lab:tornado-cutlass
 //DEPS io.github.beehive-lab:tornado-mlx
 //DEPS io.github.beehive-lab:tornado-nccl
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/BertFillMask.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/CharLstmShakespeare.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Cifar10ResNet.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/CustomOpSwish.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/DataParallelCifar10.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/DcganMnist.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Examples.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/GcnCora.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Gpt2TextGeneration.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/H2oProstate.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/IrisClassifier.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/KerasImdbSentiment.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/KerasMovieLens.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/LeNetMnist.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/MnistCnn.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/MnistMlp.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/NanoGptShakespeare.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/OnnxImageClassification.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/SmileTsneMnist.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/TribuoWineQuality.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/VaeMnist.java
-//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Word2VecShakespeare.java
-//FILES iris.data=https://raw.githubusercontent.com/beestream-ai/jitNN/v0.1.0/jitnn-examples/src/main/resources/iris.data
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/BertFillMask.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/CharLstmShakespeare.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Cifar10ResNet.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/CustomOpSwish.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/DataParallelCifar10.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/DcganMnist.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Examples.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/GcnCora.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Gpt2TextGeneration.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/H2oProstate.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/IrisClassifier.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/KerasImdbSentiment.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/KerasMovieLens.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/LeNetMnist.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/MnistCnn.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/MnistMlp.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/NanoGptShakespeare.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/OnnxImageClassification.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/SmileTsneMnist.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/TribuoWineQuality.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/VaeMnist.java
+//SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Word2VecShakespeare.java
+//FILES iris.data=https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.1.0}/jitnn-examples/src/main/resources/iris.data
 /*
  * Copyright (c) 2026 Beestream Ltd.
  *
@@ -55,11 +55,12 @@
  * limitations under the License.
  */
 
-// jitNN and TornadoVM come from Maven Central: jitnn-bom pins jitNN 0.1.0 and the TornadoVM it was
+// jitNN and TornadoVM come from Maven Central: jitnn-bom pins jitNN and the TornadoVM it was
 // built against (8.3.0). TornadoVM's CUDA, OpenCL and Metal drivers reach each vendor's driver
 // through the foreign-function API, so no TornadoVM SDK is needed. A driver whose vendor library is
 // absent finds no devices. Every TornadoVM library module is listed: jitNN refers to all of them.
-// The examples are jitNN's own, compiled from the v0.1.0 tag so they match the jars above.
+// The examples are jitNN's own, compiled from the tag of the same version so they match the jars above.
+// -Djitnn.version picks another release; scripts/bump_jitnn.py moves the default.
 //JAVA_OPTIONS --enable-native-access=ALL-UNNAMED
 //JAVA_OPTIONS --add-modules jdk.incubator.vector
 
@@ -91,7 +92,7 @@ import java.util.List;
  */
 public class JitnnCli {
 
-    /** jitNN's examples at v0.1.0, by their class names; djl.TrainMnistDjl needs DJL and is not here. */
+    /** jitNN's examples at the default version, by class name; generated by scripts/bump_jitnn.py. djl.TrainMnistDjl needs DJL and is not here. */
     static final List<String> EXAMPLES = List.of(
             "MnistMlp", "MnistCnn", "LeNetMnist", "IrisClassifier", "Cifar10ResNet", "CharLstmShakespeare",
             "NanoGptShakespeare", "VaeMnist", "DcganMnist", "Word2VecShakespeare", "GcnCora",
@@ -165,6 +166,7 @@ public class JitnnCli {
                   <Example> [args]   runs one of jitNN's examples, e.g. MnistMlp or Gpt2TextGeneration
 
                 JVM flags go in JBang's -R option, e.g. jbang -R-Djitnn.device=0:1 jitnn@beestream-ai MnistMlp.
+                Another jitNN release: jbang -Djitnn.version=<version> jitnn@beestream-ai.
                 Examples download their data into ~/.jitnn/examples on first use.""");
     }
 

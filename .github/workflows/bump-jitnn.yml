@@ -1,0 +1,69 @@
+name: Bump jitNN
+
+# Points the jitnn alias at another jitNN release: checks it is on Maven Central and tagged,
+# regenerates JitnnCli.java from the tag, tests it with JBang, and commits to main.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "jitNN release, such as 0.2.0"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: update and test, but do not commit"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-jitnn
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update JitnnCli.java and README.md
+        run: python3 scripts/bump_jitnn.py "$VERSION"
+
+      - name: Show the change
+        run: git diff --stat && git diff -- README.md
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Install JBang
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/jbang.zip" https://github.com/jbangdev/jbang/releases/latest/download/jbang.zip
+          unzip -q "$RUNNER_TEMP/jbang.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/jbang/bin" >> "$GITHUB_PATH"
+
+      # No GPU on the runner: jitNN's CPU and reference backends. Building the script compiles every example.
+      - name: Test on the CPU
+        run: |
+          jbang --quiet JitnnCli.java --cpu
+          jbang --quiet JitnnCli.java --reference
+          jbang --quiet JitnnCli.java examples
+          jbang --quiet JitnnCli.java --cpu IrisClassifier
+
+      - name: Commit to main
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if git diff --quiet; then
+            echo "Already on jitNN $VERSION: nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump jitNN to $VERSION"
+          git push origin HEAD:main

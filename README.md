@@ -48,8 +48,18 @@ jitnn [--cuda|--opencl|--metal|--cpu|--reference] [command] [arguments...]
   `jbang -R-Djitnn.device=0:1 jitnn@beestream-ai MnistMlp` runs on another device, and
   `-R-Djitnn.native=auto` uses cuBLAS, cuDNN or MLX where installed.
 - Examples download their data into `~/.jitnn/examples` on first use.
-- The examples are compiled from jitNN's `v0.1.0` tag, the release on Maven Central.
+- The examples are compiled from jitNN's `v0.1.0` tag, the release the alias runs by default.
   `djl.TrainMnistDjl` is not included; it needs DJL.
+- Another jitNN release: `jbang -Djitnn.version=0.1.0 jitnn@beestream-ai`. JBang's `-D` goes before
+  the alias. It works for releases with the same examples as the default one.
+
+## Moving to a new jitNN release
+
+The **Bump jitNN** workflow (Actions tab, *Run workflow*) takes a version such as `0.2.0`. It checks
+that the release is on Maven Central and tagged in jitNN, regenerates `JitnnCli.java` from that tag
+(the default version and the examples), runs the check and an example on the CPU with JBang, and
+commits to `main`. *Dry run* does everything but the commit. The same update runs locally with
+`scripts/bump_jitnn.py <version>`.
 
 ## Requirements
 
