@@ -39,7 +39,7 @@ jitnn [--cuda|--opencl|--metal|--cpu|--reference] [command] [arguments...]
 | `check` (default) | runs a small matmul and prints the backend it ran on |
 | `devices` | lists TornadoVM's devices, as `<driver>:<device>` |
 | `examples` | lists the examples |
-| `<Example> [args]` | runs one of [jitNN's examples](https://github.com/beestream-ai/jitNN/tree/v0.1.0/jitnn-examples), such as `MnistMlp`, `NanoGptShakespeare` or `BertFillMask` |
+| `<Example> [args]` | runs one of [jitNN's examples](https://github.com/beestream-ai/jitNN/tree/v0.2.0/jitnn-examples), such as `MnistMlp`, `NanoGptShakespeare` or `BertFillMask` |
 
 - The backend is Metal on Apple silicon, CUDA where the CUDA driver and toolkit are installed, and
   OpenCL otherwise. `--cuda`, `--opencl` or `--metal` picks another; `--cpu` runs on jitNN's CPU
@@ -48,7 +48,7 @@ jitnn [--cuda|--opencl|--metal|--cpu|--reference] [command] [arguments...]
   `jbang -R-Djitnn.device=0:1 jitnn@beestream-ai MnistMlp` runs on another device, and
   `-R-Djitnn.native=auto` uses cuBLAS, cuDNN or MLX where installed.
 - Examples download their data into `~/.jitnn/examples` on first use.
-- The examples are compiled from jitNN's `v0.1.0` tag, the release the alias runs by default.
+- The examples are compiled from jitNN's `v0.2.0` tag, the release the alias runs by default.
   `djl.TrainMnistDjl` is not included; it needs DJL.
 - Another jitNN release: `jbang -Djitnn.version=0.1.0 jitnn@beestream-ai`. JBang's `-D` goes before
   the alias. It works for releases with the same examples as the default one.
