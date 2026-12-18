@@ -31,7 +31,7 @@ jitnn examples
 ## jitnn
 
 ```
-jitnn [--cuda|--opencl|--metal|--cpu|--reference] [command] [arguments...]
+jitnn [--metal|--cuda|--hip|--opencl|--cpu|--reference] [command] [arguments...]
 ```
 
 | Command | What it does |
@@ -41,16 +41,17 @@ jitnn [--cuda|--opencl|--metal|--cpu|--reference] [command] [arguments...]
 | `examples` | lists the examples |
 | `<Example> [args]` | runs one of [jitNN's examples](https://github.com/beestream-ai/jitNN/tree/v0.3.0/jitnn-examples), such as `MnistMlp`, `NanoGptShakespeare` or `BertFillMask` |
 
-- The backend is Metal on Apple silicon, CUDA where the CUDA driver and toolkit are installed, and
-  OpenCL otherwise. `--cuda`, `--opencl` or `--metal` picks another; `--cpu` runs on jitNN's CPU
-  backend (Java Vector API), `--reference` on its scalar Java backend.
+- jitNN picks the backend: Metal on Apple silicon, CUDA where the CUDA driver and toolkit are
+  installed, HIP where ROCm is, OpenCL otherwise, and its CPU backend when there is no GPU.
+  `--metal`, `--cuda`, `--hip` or `--opencl` picks another; `--cpu` runs on jitNN's CPU backend (Java
+  Vector API), `--reference` on its scalar Java backend.
 - JVM flags go in JBang's `-R` option, before the alias:
   `jbang -R-Djitnn.device=0:1 jitnn@beestream-ai MnistMlp` runs on another device, and
   `-R-Djitnn.native=auto` uses cuBLAS, cuDNN or MLX where installed.
 - Examples download their data into `~/.jitnn/examples` on first use.
 - The examples are compiled from jitNN's `v0.3.0` tag, the release the alias runs by default.
   `djl.TrainMnistDjl` is not included; it needs DJL.
-- Another jitNN release: `jbang -Djitnn.version=0.1.0 jitnn@beestream-ai`. JBang's `-D` goes before
+- Another jitNN release, 0.2.0 or later: `jbang -Djitnn.version=0.2.0 jitnn@beestream-ai`. JBang's `-D` goes before
   the alias. It works for releases with the same examples as the default one.
 
 ## Moving to a new jitNN release
@@ -64,8 +65,9 @@ commits to `main`. *Dry run* does everything but the commit. The same update run
 ## Requirements
 
 - JDK 22 or newer (JBang offers to download one if yours is older)
-- Your GPU's driver; on NVIDIA, also the CUDA toolkit (TornadoVM compiles CUDA kernels with its NVRTC)
-- No GPU? `--cpu` runs everything on the CPU.
+- Your GPU's driver; on NVIDIA, also the CUDA toolkit (TornadoVM compiles CUDA kernels with its NVRTC);
+  on AMD with HIP, ROCm with hipRTC
+- No GPU? jitNN runs on its CPU backend; `--cpu` picks it without the notice.
 
 ## Links
 
