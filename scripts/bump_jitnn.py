@@ -19,9 +19,12 @@ usage: scripts/bump_jitnn.py <version>          e.g. scripts/bump_jitnn.py 0.2.0
 Checks that jitnn-bom <version> is on Maven Central and that jitNN has a v<version> tag, then
 rewrites JitnnCli.java from that tag: the default version, the //SOURCES and //FILES lists of the
 examples and their resources, and the EXAMPLES list (in the order of jitnn-examples/README.md).
+The resource files are copied into resources/ and //FILES names them by that relative path: JBang
+on Windows cannot take a URL as a //FILES target (it treats it as a file path).
 README.md follows the version. Prints the old and new version; changes nothing when they match.
 """
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -32,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "JitnnCli.java"
 README = ROOT / "README.md"
+LOCAL_RESOURCES = ROOT / "resources"
 REPO = "https://github.com/beestream-ai/jitNN"
 RAW = "https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:%s}"
 CENTRAL = "https://repo1.maven.org/maven2/ai/beestream/jitnn-bom/{0}/jitnn-bom-{0}.pom"
@@ -81,7 +85,7 @@ def rewrite_script(text, version, sources, examples, resources):
     lines = text.split("\n")
     raw = RAW % version
     block = [f"//SOURCES {raw}/{EXAMPLES_DIR}/{name}" for name in sources]
-    block += [f"//FILES {name}={raw}/{RESOURCES_DIR}/{name}" for name in resources]
+    block += [f"//FILES {name}={LOCAL_RESOURCES.name}/{name}" for name in resources]
     first = next((i for i, l in enumerate(lines) if l.startswith(("//SOURCES ", "//FILES "))), None)
     if first is None:
         fail("JitnnCli.java has no //SOURCES or //FILES lines to replace")
@@ -122,6 +126,11 @@ def main():
         if tag is None:
             fail(f"jitNN has no tag v{version}")
         sources, examples, resources = examples_at(tag)
+        if LOCAL_RESOURCES.exists():
+            shutil.rmtree(LOCAL_RESOURCES)
+        LOCAL_RESOURCES.mkdir()
+        for name in resources:
+            shutil.copyfile(tag / RESOURCES_DIR / name, LOCAL_RESOURCES / name)
 
     SCRIPT.write_text(rewrite_script(script, version, sources, examples, resources), encoding="utf-8")
     readme = README.read_text(encoding="utf-8")

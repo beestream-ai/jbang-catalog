@@ -40,7 +40,7 @@
 //SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.3.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/TribuoWineQuality.java
 //SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.3.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/VaeMnist.java
 //SOURCES https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.3.0}/jitnn-examples/src/main/java/ai/beestream/jitnn/examples/Word2VecShakespeare.java
-//FILES iris.data=https://raw.githubusercontent.com/beestream-ai/jitNN/v${jitnn.version:0.3.0}/jitnn-examples/src/main/resources/iris.data
+//FILES iris.data=resources/iris.data
 /*
  * Copyright (c) 2026 Beestream Ltd.
  *
